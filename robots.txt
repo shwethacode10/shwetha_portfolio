@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shwethas-10.github.io/shwetha_portfolio/sitemap.xml
