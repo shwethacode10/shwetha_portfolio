@@ -1394,7 +1394,7 @@
       border-color:#fff;
     }
 
-    /* LIVE WEBSITE DEMO THUMBNAILS (OneDesk AI & Relay AI) */
+    /* LIVE WEBSITE DEMO THUMBNAILS (OneDesk AI & Cyclewise) */
     .web-demo-stage{
       position:relative;
       width:100%;
@@ -1652,7 +1652,7 @@
       50%{ opacity:1; transform:scale(1.22); }
     }
 
-    /* Relay AI Website Flow Demo */
+    /* Cyclewise Website Flow Demo */
     .wd-flow-head{
       display:flex;
       align-items:center;
@@ -4446,13 +4446,13 @@
           motif: 'kinetic',
           mockKind: 'relay',
           defaultThumb: null,
-          title: 'Case Study 3: Relay AI',
+          title: 'Case Study 3: Cyclewise',
           summary: 'Website workflow demo for orchestrating multi-step web triggers, automated AI drafting, and human review checkpoints.',
           role: 'Forward Deploy Designer',
           surface: 'Web Studio Platform',
           focus: 'AI Web Flows & Review UX',
           standard: 'Human-in-the-Loop UX',
-          problem: 'Replace this frame with your Relay AI web case study: show how users configure site triggers, watch automated AI reasoning steps, and approve changes directly on the web canvas.',
+          problem: 'Replace this frame with your Cyclewise web case study: show how users configure site triggers, watch automated AI reasoning steps, and approve changes directly on the web canvas.',
           outcome: 'Supports instant upload mockup preview so you can inspect your website screens inside this template.',
           customImg: null
         },
@@ -5192,7 +5192,7 @@
                       <em>Captures context from web form</em>
                     </div>
                     <div class="wd-node wd-node--focus">
-                      <span>02 · Relay AI</span>
+                      <span>02 · Cyclewise</span>
                       <b>Drafts &amp; Routes</b>
                       <em>Matches workspace playbook</em>
                     </div>
@@ -6238,7 +6238,7 @@
           return {
             thinking: 'Asking Shwetha…',
             trace: 'Checked Shwetha archive',
-            text: "Hi! Ask me about my UX/UI work at Softura, case studies like OneDesk AI and Relay AI, my tools & workflow, or how to view my resume and reach out.",
+            text: "Hi! Ask me about my UX/UI work at Softura, case studies like OneDesk AI and Cyclewise, my tools & workflow, or how to view my resume and reach out.",
             followups: ['What is OneDesk AI?', 'Can I see your resume?', 'How do I contact you?']
           };
         }
@@ -6323,19 +6323,19 @@
           return {
             thinking: 'Reading About Shwetha…',
             trace: 'Read About profile',
-            text: 'I transitioned from engineering into UX/UI & Forward Deployed Design — spending 4+ years at Softura designing web, mobile, and kiosk systems, and now focusing on practical AI workflows like OneDesk AI and Relay AI.',
+            text: 'I transitioned from engineering into UX/UI & Forward Deployed Design — spending 4+ years at Softura designing web, mobile, and kiosk systems, and now focusing on practical AI workflows like OneDesk AI and Cyclewise.',
             action: { title: 'About Shwetha S', sub: 'Journey, craft wall & experience', route: 'about' },
             followups: ['What is OneDesk AI?', 'Can I see your resume?']
           };
         }
 
-        if (/\b(relay|case\s*study\s*3|human-in-the-loop)\b/i.test(q) || (/\b(ai|agentic)\b/i.test(q) && /\b(workflow|use|design|how)\b/i.test(q) && !/onedesk|one\s*desk/i.test(q))) {
+        if (/\b(cyclewise|relay|case\s*study\s*3|human-in-the-loop)\b/i.test(q) || (/\b(ai|agentic)\b/i.test(q) && /\b(workflow|use|design|how)\b/i.test(q) && !/onedesk|one\s*desk/i.test(q))) {
           return {
             thinking: 'Asking Shwetha about AI workflows…',
-            trace: 'Read OneDesk AI & Relay AI case studies',
-            text: 'I pair Forward Deployed Design with AI tools across two key web case studies: OneDesk AI (inline copilot triage & instant draft replies) and Relay AI (multi-step web automation with clear human-in-the-loop review before publishing).',
+            trace: 'Read OneDesk AI & Cyclewise case studies',
+            text: 'I pair Forward Deployed Design with AI tools across two key web case studies: OneDesk AI (inline copilot triage & instant draft replies) and Cyclewise (multi-step web automation with clear human-in-the-loop review before publishing).',
             action: { title: 'Case Study 1: OneDesk AI', sub: 'AI copilot triage & rapid draft replies', route: 'case', slug: 'case-study-01' },
-            followups: ['Tell me about Relay AI', 'What tools & skills do you use?']
+            followups: ['Tell me about Cyclewise', 'What tools & skills do you use?']
           };
         }
 
@@ -6373,8 +6373,8 @@
           return {
             thinking: 'Reading Selected Works…',
             trace: 'Checked all 4 portfolio case studies',
-            text: 'My featured portfolio includes 4 case studies: OneDesk AI (inline AI copilot workspace), Mobile Field Workflow (thumb-ergonomic iOS & Android journeys), Relay AI (human-in-the-loop web automation), and Design System & WCAG (tokenized components & 2.1 AA compliance).',
-            action: { title: 'Selected Works & Archive', sub: 'OneDesk AI, Mobile Field, Relay AI & WCAG', route: 'work' },
+            text: 'My featured portfolio includes 4 case studies: OneDesk AI (inline AI copilot workspace), Mobile Field Workflow (thumb-ergonomic iOS & Android journeys), Cyclewise (human-in-the-loop web automation), and Design System & WCAG (tokenized components & 2.1 AA compliance).',
+            action: { title: 'Selected Works & Archive', sub: 'OneDesk AI, Mobile Field, Cyclewise & WCAG', route: 'work' },
             followups: ['What is OneDesk AI?', 'What skills did you implement in OneDesk AI?']
           };
         }
@@ -6392,7 +6392,7 @@
         return {
           thinking: 'Asking Shwetha…',
           trace: 'Evaluated question scope',
-          text: 'I could not find an exact match for that specific question. You can ask about my work & case studies (OneDesk AI, Relay AI, Mobile Field, Design Systems), the skills implemented in my projects, my resume, certifications, or how to reach me (email, mobile number, LinkedIn).',
+          text: 'I could not find an exact match for that specific question. You can ask about my work & case studies (OneDesk AI, Cyclewise, Mobile Field, Design Systems), the skills implemented in my projects, my resume, certifications, or how to reach me (email, mobile number, LinkedIn).',
           followups: ['What is OneDesk AI?', 'What is your mobile number?', 'Can I see your resume?']
         };
       }
