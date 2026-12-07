@@ -2,7 +2,7 @@
 
 Personal portfolio of Shwetha S, UX/UI and Forward Deploy Designer.
 
-**Live site:** https://shwethas-10.github.io/shwetha_portfolio/
+**Live site:** https://shwethacode10.github.io/shwetha_portfolio/
 
 A single-page static site (`index.html` + `assets/`), no build step. Works on phones, tablets and desktops.
 
