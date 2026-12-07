@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shwethacode10.github.io/shwetha_portfolio/sitemap.xml
+Sitemap: https://shwethas.com/sitemap.xml

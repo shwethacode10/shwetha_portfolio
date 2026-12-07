@@ -2,7 +2,7 @@
 
 Personal portfolio of Shwetha S, UX/UI and Forward Deploy Designer.
 
-**Live site:** https://shwethacode10.github.io/shwetha_portfolio/
+**Live site:** https://shwethas.com/
 
 A single-page static site (`index.html` + `assets/`), no build step. Works on phones, tablets and desktops.
 
@@ -16,7 +16,7 @@ npx serve .
 
 ## Deploy
 
-Hosted on GitHub Pages from the `main` branch (root folder). Any push to `main` redeploys the site.
+Hosted on Cloudflare Pages, connected to this repo. Any push to `main` redeploys https://shwethas.com.
 
 ## SEO
 
