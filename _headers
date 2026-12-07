@@ -1,0 +1,9 @@
+# Keep test copies out of search engines; only https://shwethas.com is indexed.
+https://uat.shwethas.com/*
+  X-Robots-Tag: noindex, nofollow
+
+https://shwetha-portfolio.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:branch.shwetha-portfolio.pages.dev/*
+  X-Robots-Tag: noindex, nofollow

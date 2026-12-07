@@ -25,3 +25,10 @@ Hosted on Cloudflare Pages, connected to this repo. Any push to `main` redeploys
 - JSON-LD structured data (`Person`, `WebSite`)
 - `robots.txt` and `sitemap.xml`
 - Lazy-loaded, compressed images
+
+## UAT (testing) site
+
+- **UAT:** https://uat.shwethas.com — built from the `uat` branch. Not indexed by search engines.
+- **Production:** https://shwethas.com — built from `main`.
+
+Workflow: push changes to `uat`, check them on the UAT site, then merge `uat` into `main` to go live.
