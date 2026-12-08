@@ -2952,6 +2952,32 @@
       ::view-transition-new(root){ animation:vtEmergeInLite .85s cubic-bezier(.16, 1, .3, 1) .18s both; }
     }
 
+    /* Going to About: same motion, dimmer glow (that page's bright photos
+       made the standard glow feel flashy) */
+    html[data-vt-to="about"]::view-transition{
+      background:
+        radial-gradient(circle at var(--vt-x) var(--vt-y),
+          rgba(221,214,254,.26) 0%,
+          rgba(196,181,253,.16) 16%,
+          rgba(124,102,245,.10) 38%,
+          #050507 72%);
+    }
+
+    html[data-vt-to="about"]::view-transition-old(root){ animation-name:vtDiveOutSoft; }
+    html[data-vt-to="about"]::view-transition-new(root){ animation-name:vtEmergeInSoft; }
+
+    @keyframes vtDiveOutSoft{
+      0%{ opacity:1; transform:scale(1); filter:none; }
+      60%{ opacity:.5; filter:blur(8px) brightness(1.08); }
+      100%{ opacity:0; transform:scale(1.7); filter:blur(16px) brightness(1.15); }
+    }
+
+    @keyframes vtEmergeInSoft{
+      0%{ opacity:0; transform:scale(1.12); filter:blur(14px) brightness(1.1); }
+      45%{ opacity:1; filter:blur(5px) brightness(1.03); }
+      100%{ opacity:1; transform:none; filter:none; }
+    }
+
     @media (prefers-reduced-motion:reduce){
       ::view-transition-group(*),
       ::view-transition-old(*),
@@ -5583,6 +5609,7 @@
          with a case-study card carried into its page. Falls back to a quick fade. */
       let lastPointer = null;
       let morphSlug = null;
+      let transitionSeq = 0;
 
       document.addEventListener('pointerdown', (e) => {
         lastPointer = { x: e.clientX, y: e.clientY, t: performance.now() };
@@ -5640,6 +5667,7 @@
         }
 
         setTransitionOrigin();
+        const myTransition = ++transitionSeq;
         clearMorphNames();
         if (morphFromCard) {
           setMorphName(morphFromCard.querySelector('.work-title'), 'case-title');
@@ -5656,6 +5684,7 @@
         vt.finished.catch(() => {}).finally(() => {
           clearMorphNames();
           morphSlug = null;
+          if (myTransition === transitionSeq) delete document.documentElement.dataset.vtTo;
         });
       }
 
@@ -5785,6 +5814,7 @@
         }
 
         morphSlug = opts.morphFrom ? slug : null;
+        document.documentElement.dataset.vtTo = route;
         runPageTransition(() => applyRouteCommit(route, slug), opts.morphFrom || null);
       }
 
