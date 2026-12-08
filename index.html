@@ -2874,51 +2874,74 @@
       transition:opacity .16s ease, filter .18s ease, transform .18s ease;
     }
 
-    /* TRENDY ROUTE TRANSITION & STAGGERED ENTRANCE CHOREOGRAPHY */
-    #routeSweep{
-      position:fixed;
-      top:0;
-      left:0;
-      right:0;
-      height:2px;
-      z-index:210;
-      pointer-events:none;
-      opacity:0;
-      transform:scaleX(0);
-      transform-origin:0 50%;
-      background:linear-gradient(90deg, rgba(196,181,253,0), #c4b5fd 52%, #f4f2ef 88%, rgba(255,255,255,0));
-      box-shadow:0 0 18px rgba(196,181,253,.85);
+    /* PAGE TRANSITIONS (View Transitions API)
+       New page opens as a circle from the tap/click point while the old page
+       sinks back and blurs. Header, Ask button and nav highlight stay put;
+       a case-study card morphs into its case-study page. */
+    :root{
+      --vt-x:50vw;
+      --vt-y:50vh;
+      --vt-r:150vmax;
     }
 
-    #routeSweep.is-active{
-      animation:routeBeamSweep .58s cubic-bezier(.16, 1, .3, 1) forwards;
+    header.chrome{ view-transition-name:site-header; }
+    #askAiBtn{ view-transition-name:ask-pill; }
+    #navSpotlight{ view-transition-name:nav-spot; }
+
+    ::view-transition{ background:#000; }
+
+    ::view-transition-old(root){
+      animation:vtRootOut .6s cubic-bezier(.4, 0, .2, 1) both;
     }
 
-    #routeVeil{
-      position:fixed;
-      inset:0;
-      z-index:58;
-      pointer-events:none;
-      opacity:0;
-      background:
-        radial-gradient(62% 48% at 50% 18%, rgba(196,181,253,.13), transparent 70%),
-        linear-gradient(180deg, rgba(8,8,12,.36), transparent 46%);
+    ::view-transition-new(root){
+      animation:vtRootIn .85s cubic-bezier(.16, 1, .3, 1) both;
     }
 
-    #routeVeil.is-active{
-      animation:routeVeilPulse .56s cubic-bezier(.16, 1, .3, 1) forwards;
+    ::view-transition-group(nav-spot),
+    ::view-transition-group(case-title),
+    ::view-transition-group(case-media){
+      animation-duration:.75s;
+      animation-timing-function:cubic-bezier(.16, 1, .3, 1);
     }
 
-    @keyframes routeBeamSweep{
-      0%{ opacity:1; transform:scaleX(0); }
-      68%{ opacity:1; transform:scaleX(1); }
-      100%{ opacity:0; transform:scaleX(1); }
+    ::view-transition-old(case-media),
+    ::view-transition-new(case-media){
+      height:100%;
+      object-fit:cover;
     }
 
-    @keyframes routeVeilPulse{
-      0%{ opacity:0; transform:translateY(-16px) scale(1.02); }
-      28%{ opacity:1; transform:translateY(0) scale(1); }
-      100%{ opacity:0; transform:translateY(10px) scale(1); }
+    @keyframes vtRootOut{
+      to{ opacity:.2; transform:scale(.94); filter:blur(12px) saturate(.7); }
+    }
+
+    @keyframes vtRootIn{
+      from{
+        clip-path:circle(0 at var(--vt-x) var(--vt-y));
+        transform:scale(1.04);
+        filter:brightness(1.3);
+      }
+      to{
+        clip-path:circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+        transform:none;
+        filter:none;
+      }
+    }
+
+    /* Lighter on phones: skip the full-screen blur so it stays smooth */
+    @keyframes vtRootOutLite{
+      to{ opacity:.15; transform:scale(.94); }
+    }
+
+    @media (max-width:768px){
+      ::view-transition-old(root){ animation:vtRootOutLite .5s cubic-bezier(.4, 0, .2, 1) both; }
+      ::view-transition-new(root){ animation-duration:.7s; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*){ animation:none !important; }
     }
 
     body.hero-entering #stage{
@@ -2976,58 +2999,6 @@
     @keyframes fxHeroMask{
       0%{ opacity:0; transform:translateY(24px); filter:blur(8px); }
       100%{ opacity:1; transform:none; filter:blur(0); }
-    }
-
-    /* Menu-click Cinematic Obsidian Shutter + Label Stamp */
-    #routeShutter{
-      position:fixed;
-      inset:0;
-      z-index:205;
-      pointer-events:none;
-      display:grid;
-      place-items:center;
-      opacity:0;
-      background:
-        radial-gradient(60% 45% at 50% 45%, rgba(196,181,253,.14), transparent 70%),
-        rgba(3,3,6,.76);
-      backdrop-filter:blur(10px);
-      -webkit-backdrop-filter:blur(10px);
-    }
-
-    #routeShutter span{
-      font-family:var(--serif);
-      font-style:italic;
-      font-size:clamp(28px, 4.5vw, 52px);
-      letter-spacing:.02em;
-      background:var(--grad-accent);
-      -webkit-background-clip:text;
-      background-clip:text;
-      color:transparent;
-      -webkit-text-fill-color:transparent;
-      transform:translateY(14px) scale(.94);
-      opacity:0;
-    }
-
-    #routeShutter.is-active{
-      animation:routeShutterPlay .52s cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-
-    #routeShutter.is-active span{
-      animation:routeShutterLabel .52s cubic-bezier(.16, 1, .3, 1) forwards;
-    }
-
-    @keyframes routeShutterPlay{
-      0%{ opacity:0; clip-path:inset(0 0 100% 0); }
-      28%{ opacity:1; clip-path:inset(0 0 0% 0); }
-      68%{ opacity:1; clip-path:inset(0 0 0% 0); }
-      100%{ opacity:0; clip-path:inset(100% 0 0 0); }
-    }
-
-    @keyframes routeShutterLabel{
-      0%{ opacity:0; transform:translateY(16px) scale(.92); filter:blur(6px); }
-      30%{ opacity:1; transform:none; filter:blur(0); }
-      72%{ opacity:1; transform:none; filter:blur(0); }
-      100%{ opacity:0; transform:translateY(-14px) scale(1.04); filter:blur(6px); }
     }
 
     /* ALL-SECTION SPOTLIGHT + DIRECTIONAL ENTRANCE CHOREOGRAPHY */
@@ -3181,10 +3152,6 @@
     }
 
     @media (prefers-reduced-motion:reduce){
-      #routeSweep.is-active,
-      #routeVeil.is-active,
-      #routeShutter.is-active,
-      #routeShutter.is-active span,
       .ed-grad,
       .wd-lines i:first-child,
       .wd-pill::before,
@@ -4113,9 +4080,6 @@
     <span>Drag to rotate · Scroll</span>
   </div>
 
-  <div id="routeSweep" aria-hidden="true"></div>
-  <div id="routeVeil" aria-hidden="true"></div>
-  <div id="routeShutter" aria-hidden="true"><span id="routeShutterLabel">Work</span></div>
 
   <!-- EDITORIAL HOME SECTIONS (below the 3D Fibonacci Globe Hero: Recent Work + Affirmations) -->
   <main class="editorial-shell" id="editorialShell">
@@ -5219,7 +5183,7 @@
             pendingUploadSlug = work.slug;
             uploader.click();
           });
-          card.querySelector('[data-case]').addEventListener('click', () => navigate('case', work.slug));
+          card.querySelector('[data-case]').addEventListener('click', () => navigate('case', work.slug, { morphFrom: card }));
           container.appendChild(card);
         });
       }
@@ -5587,10 +5551,6 @@
 
       let routeNavToken = 0;
       let revealObserver = null;
-      const routeSweepEl = document.getElementById('routeSweep');
-      const routeVeilEl = document.getElementById('routeVeil');
-      const routeShutterEl = document.getElementById('routeShutter');
-      const routeShutterLabel = document.getElementById('routeShutterLabel');
       const navSpotlight = document.getElementById('navSpotlight');
 
       function updateNavSpotlight() {
@@ -5605,24 +5565,83 @@
         navSpotlight.classList.add('is-ready');
       }
 
-      const ROUTE_TITLES = {
-        home: 'Home',
-        work: 'Selected Work',
-        about: 'About Shwetha',
-        contact: 'Contact',
-        case: 'Case Study',
-        gallery: 'Gallery'
-      };
+      /* Page transitions: circle reveal from the tap point (View Transitions API),
+         with a case-study card morphing into its page. Falls back to a quick fade. */
+      let lastPointer = null;
+      let morphSlug = null;
 
-      function triggerRouteSweep(routeKey = 'work') {
-        if (routeShutterLabel) {
-          routeShutterLabel.textContent = ROUTE_TITLES[routeKey] || 'Portfolio';
-        }
-        [routeSweepEl, routeVeilEl, routeShutterEl].forEach((el) => {
+      document.addEventListener('pointerdown', (e) => {
+        lastPointer = { x: e.clientX, y: e.clientY, t: performance.now() };
+      }, { capture: true, passive: true });
+
+      function setTransitionOrigin() {
+        const fresh = lastPointer && performance.now() - lastPointer.t < 1500;
+        const x = fresh ? lastPointer.x : window.innerWidth / 2;
+        const y = fresh ? lastPointer.y : window.innerHeight / 2;
+        const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        const s = document.documentElement.style;
+        s.setProperty('--vt-x', `${Math.round(x)}px`);
+        s.setProperty('--vt-y', `${Math.round(y)}px`);
+        s.setProperty('--vt-r', `${Math.ceil(r) + 2}px`);
+      }
+
+      function setMorphName(el, name) {
+        if (!el) return;
+        el.style.viewTransitionName = name;
+        el.dataset.vtMorph = '1';
+      }
+
+      function clearMorphNames() {
+        document.querySelectorAll('[data-vt-morph]').forEach((el) => {
+          el.style.viewTransitionName = '';
+          delete el.dataset.vtMorph;
+        });
+      }
+
+      /* After a case page renders, give its heading and canvas the morph names,
+         and show them right away so the morph lands on visible content. */
+      function applyMorphTargets() {
+        if (!morphSlug || currentRoute !== 'case' || currentCaseSlug !== morphSlug) return;
+        const title = subpageEl.querySelector('.sub-hero .ed-heading');
+        const canvas = subpageEl.querySelector('.cs-canvas');
+        [title, canvas].forEach((el) => {
           if (!el) return;
-          el.classList.remove('is-active');
-          void el.offsetWidth;
-          el.classList.add('is-active');
+          el.classList.remove('fx-hero-title', 'fx-rise', 'fx-slide-left', 'fx-slide-right');
+          el.classList.add('is-visible');
+        });
+        setMorphName(title, 'case-title');
+        setMorphName(canvas, 'case-media');
+      }
+
+      function runPageTransition(update, morphFromCard = null) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) { update(); return; }
+
+        if (!document.startViewTransition) {
+          const token = routeNavToken;
+          document.body.classList.add('is-leaving');
+          setTimeout(() => {
+            if (token !== routeNavToken) return;
+            update();
+          }, 160);
+          return;
+        }
+
+        setTransitionOrigin();
+        clearMorphNames();
+        if (morphFromCard) {
+          setMorphName(morphFromCard.querySelector('.work-title'), 'case-title');
+          setMorphName(morphFromCard.querySelector('.work-thumb'), 'case-media');
+        }
+
+        const vt = document.startViewTransition(() => {
+          clearMorphNames();
+          update();
+          applyMorphTargets();
+        });
+        vt.finished.finally(() => {
+          clearMorphNames();
+          morphSlug = null;
         });
       }
 
@@ -5742,22 +5761,17 @@
         }
       }
 
-      function navigate(route, slug = null) {
-        const token = ++routeNavToken;
+      function navigate(route, slug = null, opts = {}) {
+        ++routeNavToken;
         const changingSub = route !== currentRoute || slug !== currentCaseSlug;
-        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (!changingSub || reduce) {
+        if (!changingSub) {
           applyRouteCommit(route, slug);
           return;
         }
 
-        triggerRouteSweep(route);
-        document.body.classList.add('is-leaving');
-        setTimeout(() => {
-          if (token !== routeNavToken) return;
-          applyRouteCommit(route, slug);
-        }, 145);
+        morphSlug = opts.morphFrom ? slug : null;
+        runPageTransition(() => applyRouteCommit(route, slug), opts.morphFrom || null);
       }
 
       document.addEventListener('click', (e) => {
@@ -5769,8 +5783,7 @@
 
       document.getElementById('openArchiveFromWall')?.addEventListener('click', () => {
         routeNavToken++;
-        triggerRouteSweep('gallery');
-        toggleGrid(true);
+        runPageTransition(() => toggleGrid(true));
       });
 
       /* Responsive Sphere Geometry */
@@ -6099,8 +6112,7 @@
       document.getElementById('topGalleryBtn')?.addEventListener('click', (e) => {
         e.preventDefault();
         const wasOpen = document.body.classList.contains('gridview');
-        if (!wasOpen) triggerRouteSweep('gallery');
-        toggleGrid(!wasOpen);
+        runPageTransition(() => toggleGrid(!wasOpen));
       });
 
       function setMenu(open) {
