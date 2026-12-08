@@ -3826,7 +3826,16 @@
       pointer-events:auto;
     }
 
-    #lit .scrim{ position:fixed; inset:0; background:transparent; }
+    /* dark frosted backdrop so the caption under the image never sits on top of the cards behind */
+    #lit .scrim{
+      position:fixed;
+      inset:0;
+      background:
+        radial-gradient(90% 70% at 50% 40%, rgba(124,102,245,.10), transparent 70%),
+        rgba(6,6,10,.84);
+      -webkit-backdrop-filter:blur(14px) saturate(.9);
+      backdrop-filter:blur(14px) saturate(.9);
+    }
 
     #lit .plate{
       position:relative;
