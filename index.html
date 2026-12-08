@@ -5293,7 +5293,7 @@
             </div>
           `;
         }
-        return `<img src="${getWorkThumbSrc(work, idx)}" alt="${work.title}" data-work-slug="${work.slug}" data-work-idx="${idx}" loading="lazy" decoding="async" />`;
+        return `<img src="${getWorkThumbSrc(work, idx)}" alt="${work.title}" data-work-slug="${work.slug}" data-work-idx="${idx}" width="1264" height="848" loading="eager" decoding="async" />`;
       }
 
       /* A mockup image that fails to load retries once, then falls back to a drawn plate,
