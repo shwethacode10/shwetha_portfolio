@@ -782,6 +782,40 @@
 
     .wordmark em{ font-style:normal; }
 
+    /* Phones: inner pages swap the wordmark for a "‹ Back" in the same serif */
+    .hdr-back{
+      display:none;
+      align-items:center;
+      gap:7px;
+      padding:8px 2px;
+      border:0;
+      background:none;
+      font-family:var(--serif);
+      font-weight:400;
+      font-size:clamp(19px, 5vw, 22px);
+      letter-spacing:.005em;
+      line-height:1;
+      color:#fff;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .hdr-back span{
+      font-size:1.3em;
+      line-height:.7;
+      color:#c4b5fd;
+      transform:translateY(-1px);
+      transition:transform .25s var(--ease);
+    }
+    .hdr-back:hover span,
+    .hdr-back:active span{ transform:translate(-3px, -1px); }
+
+    @media (max-width:768px){
+      body.subview .hdr-back,
+      body.gridview .hdr-back{ display:inline-flex; }
+      body.subview .wordmark,
+      body.gridview .wordmark{ display:none; }
+    }
+
     body.menuopen .wordmark,
     body.scrolled-past .wordmark,
     body.subview .wordmark{
@@ -4155,6 +4189,7 @@
   </div>
 
   <header class="chrome">
+    <button type="button" class="hdr-back" id="hdrBack" aria-label="Go back"><span aria-hidden="true">‹</span>Back</button>
     <a class="wordmark" href="#home" data-route="home" aria-label="Shwetha S">Shwetha <em>S</em></a>
 
     <nav class="header-nav" aria-label="Primary navigation">
@@ -6049,14 +6084,42 @@
         }
       }
 
+      const navStack = [];
+      let navHere = null; /* the page last asked for (may still be transitioning in) */
+      const navNow = () => navHere || { route: currentRoute, slug: currentCaseSlug };
+
+      /* "‹ Back": close the photo, leave the gallery, or return to the previous page */
+      document.getElementById('hdrBack')?.addEventListener('click', () => {
+        if (document.body.classList.contains('lit')) { closeLightbox(); return; }
+        if (document.body.classList.contains('gridview')) {
+          runPageTransition(() => toggleGrid(false));
+          return;
+        }
+        let prev = navStack.pop();
+        const here = navNow();
+        while (prev && prev.route === here.route && prev.slug === here.slug) prev = navStack.pop();
+        if (!prev) prev = { route: here.route === 'case' ? 'work' : 'home', slug: null };
+        if (prev.route === here.route && prev.slug === here.slug) return;
+        navigate(prev.route, prev.slug, { back: true });
+      });
+
       function navigate(route, slug = null, opts = {}) {
         ++routeNavToken;
         const changingSub = route !== currentRoute || slug !== currentCaseSlug;
 
         if (!changingSub) {
+          navHere = { route, slug };
           applyRouteCommit(route, slug);
           return;
         }
+
+        /* remember where we came from for the phone "‹ Back" */
+        if (!opts.back) {
+          const from = navNow();
+          if (from.route !== route || from.slug !== slug) navStack.push(from);
+          if (navStack.length > 20) navStack.shift();
+        }
+        navHere = { route, slug };
 
         morphSlug = opts.morphFrom ? slug : null;
         document.documentElement.dataset.vtTo = route;
