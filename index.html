@@ -3956,31 +3956,15 @@
       .ask-btn-copy,
       .ask-btn-arrow{ display:none; }
 
-      body.mobile-scrolled .ask-ai-pill{
-        width:auto;
-        height:auto;
-        padding:9px 11px 9px 12px;
-        gap:9px;
-        background:linear-gradient(135deg, #9f86ff, #6c52ee);
-        border-color:rgba(255,255,255,.40);
-        box-shadow:0 14px 36px rgba(108,82,238,.52), 0 6px 18px rgba(0,0,0,.80);
-      }
-      body.mobile-scrolled .ask-btn-avatar-wrap{
-        width:30px;
-        height:30px;
-        background:rgba(255,255,255,.16);
-        border:1px solid rgba(255,255,255,.34);
-      }
-      body.mobile-scrolled .ask-icon-star{ display:inline; font-size:13px; color:#fff; }
-      body.mobile-scrolled .ask-icon-chat{ display:none; }
-      body.mobile-scrolled .ask-btn-dot{ right:-1px; bottom:-1px; width:8px; height:8px; }
-      body.mobile-scrolled .ask-btn-copy,
-      body.mobile-scrolled .ask-btn-arrow{ display:flex; }
-      body.mobile-scrolled .ask-btn-arrow{
-        display:grid;
-        width:28px;
-        height:28px;
-        background:rgba(10,10,16,.38);
+      /* Keep the same compact chat icon while scrolling and on subpages,
+         so it never covers page content such as the footer game. */
+      body.mobile-scrolled .ask-ai-pill,
+      body.scrolled-past .ask-ai-pill,
+      body.subview .ask-ai-pill{
+        width:54px;
+        height:54px;
+        padding:0;
+        gap:0;
       }
     }
 
