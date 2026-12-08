@@ -5293,8 +5293,28 @@
             </div>
           `;
         }
-        return `<img src="${getWorkThumbSrc(work, idx)}" alt="${work.title}" loading="lazy" decoding="async" />`;
+        return `<img src="${getWorkThumbSrc(work, idx)}" alt="${work.title}" data-work-slug="${work.slug}" data-work-idx="${idx}" loading="lazy" decoding="async" />`;
       }
+
+      /* A mockup image that fails to load retries once, then falls back to a drawn plate,
+         so a card never shows a broken-image icon */
+      document.addEventListener('error', (e) => {
+        const img = e.target;
+        if (!(img instanceof HTMLImageElement) || !img.dataset.workSlug) return;
+        const work = TOP_WORKS.find((w) => w.slug === img.dataset.workSlug);
+        if (!work) return;
+        if (!img.dataset.retried && work.defaultThumb) {
+          img.dataset.retried = '1';
+          img.src = `${work.defaultThumb}?r=${Date.now()}`;
+          return;
+        }
+        if (img.dataset.fellBack) return;
+        img.dataset.fellBack = '1';
+        if (!workMockupCache[work.slug]) {
+          workMockupCache[work.slug] = drawEditorialPlate(work, Number(img.dataset.workIdx) + 21, 900, 620).toDataURL('image/png');
+        }
+        img.src = workMockupCache[work.slug];
+      }, true);
 
       function renderWorksGrid(container) {
         if (!container) return;
