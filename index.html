@@ -2874,35 +2874,46 @@
       transition:opacity .16s ease, filter .18s ease, transform .18s ease;
     }
 
-    /* PAGE TRANSITIONS (View Transitions API)
-       New page opens as a circle from the tap/click point while the old page
-       sinks back and blurs. Header, Ask button and nav highlight stay put;
-       a case-study card morphs into its case-study page. */
+    /* PAGE TRANSITIONS — "zoom-through" (View Transitions API)
+       Like a cinematic scroll story: the camera dives into the point you
+       tapped, the page washes out into a violet glow, and the next page
+       emerges from that haze — slightly zoomed and soft, then settling sharp.
+       Header, Ask button and nav highlight stay put; a case-study card stays
+       as the "subject" and carries into its case-study page. */
     :root{
       --vt-x:50vw;
       --vt-y:50vh;
-      --vt-r:150vmax;
     }
 
     header.chrome{ view-transition-name:site-header; }
     #askAiBtn{ view-transition-name:ask-pill; }
     #navSpotlight{ view-transition-name:nav-spot; }
 
-    ::view-transition{ background:#000; }
+    /* The haze you pass through: a violet glow centred on the dive point */
+    ::view-transition{
+      background:
+        radial-gradient(circle at var(--vt-x) var(--vt-y),
+          rgba(244,242,239,.70) 0%,
+          rgba(221,214,254,.46) 14%,
+          rgba(124,102,245,.22) 36%,
+          #050507 74%);
+    }
 
     ::view-transition-old(root){
-      animation:vtRootOut .6s cubic-bezier(.4, 0, .2, 1) both;
+      transform-origin:var(--vt-x) var(--vt-y);
+      animation:vtDiveOut .7s cubic-bezier(.7, 0, .3, 1) both;
     }
 
     ::view-transition-new(root){
-      animation:vtRootIn .85s cubic-bezier(.16, 1, .3, 1) both;
+      transform-origin:var(--vt-x) var(--vt-y);
+      animation:vtEmergeIn 1s cubic-bezier(.16, 1, .3, 1) .22s both;
     }
 
     ::view-transition-group(nav-spot),
     ::view-transition-group(case-title),
     ::view-transition-group(case-media){
-      animation-duration:.75s;
-      animation-timing-function:cubic-bezier(.16, 1, .3, 1);
+      animation-duration:1s;
+      animation-timing-function:cubic-bezier(.65, 0, .25, 1);
     }
 
     ::view-transition-old(case-media),
@@ -2911,31 +2922,34 @@
       object-fit:cover;
     }
 
-    @keyframes vtRootOut{
-      to{ opacity:.2; transform:scale(.94); filter:blur(12px) saturate(.7); }
+    /* Push into the focal point and wash out into the glow */
+    @keyframes vtDiveOut{
+      0%{ opacity:1; transform:scale(1); filter:none; }
+      60%{ opacity:.55; filter:blur(8px) brightness(1.35) saturate(.85); }
+      100%{ opacity:0; transform:scale(1.85); filter:blur(20px) brightness(1.8) saturate(.6); }
     }
 
-    @keyframes vtRootIn{
-      from{
-        clip-path:circle(0 at var(--vt-x) var(--vt-y));
-        transform:scale(1.04);
-        filter:brightness(1.3);
-      }
-      to{
-        clip-path:circle(var(--vt-r) at var(--vt-x) var(--vt-y));
-        transform:none;
-        filter:none;
-      }
+    /* Come out of the haze: soft and close, then crisp and settled */
+    @keyframes vtEmergeIn{
+      0%{ opacity:0; transform:scale(1.16); filter:blur(18px) brightness(1.6); }
+      45%{ opacity:1; filter:blur(6px) brightness(1.15); }
+      100%{ opacity:1; transform:none; filter:none; }
     }
 
-    /* Lighter on phones: skip the full-screen blur so it stays smooth */
-    @keyframes vtRootOutLite{
-      to{ opacity:.15; transform:scale(.94); }
+    /* Lighter on phones: less blur so it stays smooth */
+    @keyframes vtDiveOutLite{
+      0%{ opacity:1; transform:scale(1); }
+      100%{ opacity:0; transform:scale(1.6); filter:blur(8px) brightness(1.5); }
+    }
+
+    @keyframes vtEmergeInLite{
+      0%{ opacity:0; transform:scale(1.12); filter:blur(8px) brightness(1.4); }
+      100%{ opacity:1; transform:none; filter:none; }
     }
 
     @media (max-width:768px){
-      ::view-transition-old(root){ animation:vtRootOutLite .5s cubic-bezier(.4, 0, .2, 1) both; }
-      ::view-transition-new(root){ animation-duration:.7s; }
+      ::view-transition-old(root){ animation:vtDiveOutLite .6s cubic-bezier(.7, 0, .3, 1) both; }
+      ::view-transition-new(root){ animation:vtEmergeInLite .85s cubic-bezier(.16, 1, .3, 1) .18s both; }
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -5565,8 +5579,8 @@
         navSpotlight.classList.add('is-ready');
       }
 
-      /* Page transitions: circle reveal from the tap point (View Transitions API),
-         with a case-study card morphing into its page. Falls back to a quick fade. */
+      /* Page transitions: "zoom-through" into the tap point (View Transitions API),
+         with a case-study card carried into its page. Falls back to a quick fade. */
       let lastPointer = null;
       let morphSlug = null;
 
@@ -5578,11 +5592,9 @@
         const fresh = lastPointer && performance.now() - lastPointer.t < 1500;
         const x = fresh ? lastPointer.x : window.innerWidth / 2;
         const y = fresh ? lastPointer.y : window.innerHeight / 2;
-        const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
         const s = document.documentElement.style;
         s.setProperty('--vt-x', `${Math.round(x)}px`);
         s.setProperty('--vt-y', `${Math.round(y)}px`);
-        s.setProperty('--vt-r', `${Math.ceil(r) + 2}px`);
       }
 
       function setMorphName(el, name) {
@@ -5639,7 +5651,9 @@
           update();
           applyMorphTargets();
         });
-        vt.finished.finally(() => {
+        /* A quick second tap skips the running transition; that's expected */
+        vt.ready.catch(() => {});
+        vt.finished.catch(() => {}).finally(() => {
           clearMorphNames();
           morphSlug = null;
         });
